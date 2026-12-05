@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'silsilah'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-5xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+      <h1 class="font-headline text-2xl font-bold">Silsilah Keluarga</h1>
+      <? if (isAdmin) { ?>
+        <button onclick="unduhBuku()" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-md py-gutter-sm text-sm font-bold">
+          <span class="material-symbols-outlined text-lg">menu_book</span> Unduh Buku Silsilah
+        </button>
+      <? } ?>
+    </div>
+    <div id="list" class="flex flex-col gap-gutter-sm">
+      <div class="skeleton h-12 rounded-md"></div>
+      <div class="skeleton h-12 rounded-md"></div>
+    </div>
+  </main>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    google.script.run.withSuccessHandler(render).withFailureHandler(showError).apiGetSilsilah();
+
+    function render(d) {
+      var byId = {}; d.anggota.forEach(function(a){ byId[a.ID] = a; });
+      var list = document.getElementById('list');
+      if (!d.relasi.length) { list.innerHTML = '<p class="text-on-surface-variant">Belum ada data relasi silsilah.</p>'; return; }
+      list.innerHTML = d.relasi.map(function(r){
+        var anak = byId[r.AnggotaId], ortu = byId[r.OrangTuaId], pasangan = byId[r.PasanganId];
+        if (!anak) return '';
+        return `<div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center gap-gutter-md flex-wrap text-sm">
+          <span class="font-bold">${escapeHtml(anak.Nama)}</span>
+          ${ortu ? `<span class="text-on-surface-variant">— anak dari —</span><span class="font-bold">${escapeHtml(ortu.Nama)}</span>` : ''}
+          ${pasangan ? `<span class="text-on-surface-variant">— menikah dengan —</span><span class="font-bold">${escapeHtml(pasangan.Nama)}</span>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function unduhBuku() {
+      google.script.run.withSuccessHandler(function(url){ window.open(url, '_blank'); }).withFailureHandler(showError).apiAdminGenerateBukuSilsilah();
+    }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>

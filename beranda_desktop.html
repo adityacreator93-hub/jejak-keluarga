@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Jejak Keluarga</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00464A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B5E63',
+        'on-primary-container': '#F3FEFF',
+        'primary-soft': '#AFEDF3',
+        'on-primary-soft': '#00363A',
+        'secondary': '#954926',
+        'on-secondary': '#FFFFFF',
+        'secondary-soft': '#FFEDE7',
+        'on-secondary-soft': '#591D00',
+        'accent': '#D47A53',
+        'on-accent': '#2B2B2B',
+        'tertiary': '#5F3314',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7FAF9',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEEED',
+        'surface-container-high': '#E6E9E8',
+        'on-surface': '#181C1C',
+        'on-surface-variant': '#3F4849',
+        'outline': '#6F7979',
+        'outline-variant': '#BFC8C9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Mono&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">family_restroom</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">Jejak Keluarga</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Keluarga Besar Wijaya</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xs">
+          <a href="#beranda" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="#direktori" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Direktori</span>
+          </a>
+          <a href="#silsilah" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Silsilah</span>
+          </a>
+          <a href="#agenda" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Agenda</span>
+          </a>
+          <a href="#memori" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg">Memori</span>
+          </a>
+          <a href="#admin" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Admin</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+            <span data-design-text-token="label-lg">Unggah Memori</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <!-- COMPONENT: avatar-image -->
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Foto profil Nadia Wijaya" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuu2EnBOxEKoIqQfPkDIUYTyQVHXO85ytu0peDqCQi6z1MEEjFL5CYKtt7GGzZ4_b7NDtvNA8o5sxDnlkl8YYNOFTYD0V6gph9aNubc6-PosKUXuafoz_1xI8P2a4k1IcspTlVy2cMoFcXORzJ8UY2bF1Dw32lsOGUhck1EJpjtfGFvMlACk3DS1PNUoe_J5VGxRohc7k3GaKpNfdvBLD4KIotqpZKRLp2IYuzvqEcutkgPOkNpw" alt="Nadia Wijaya" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-sm text-on-surface leading-tight" data-design-text-token="title-sm">Nadia Wijaya</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">Cabang Bandung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+      <!-- Editorial Hero + Featured Memory Spotlight -->
+      <section aria-label="Sorotan beranda" class="grid grid-cols-12 gap-gutter-xl items-stretch">
+        <div class="col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center rounded-full bg-secondary-soft text-on-secondary-soft px-gutter-md py-gutter-xs font-label text-label-md">
+                <span data-design-text-token="label-md">4 Cabang Aktif</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">68 Anggota · 4 Generasi</span>
+            </div>
+
+            <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Selamat pagi, Nadia. Kabar hangat keluarga hari ini.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Semua ulang tahun terdekat, agenda kumpul lintas cabang, dan kenangan foto terbaru tersimpan rapi di satu tempat tanpa tenggelam di grup chat.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-surface-container">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg">Lihat Silsilah</span>
+            </button>
+            <a href="#direktori" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline px-gutter-sm py-gutter-sm">
+              <span data-design-text-token="label-lg">Buka Direktori Anggota</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <article class="col-span-7 relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low min-h-80">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFzvNEJ0SzWu7ZjDzhBxb2l4KWafPycWJrQ3KjcjWmdAw_ITj0HUPop07USMhqs5iPzL0nINXfyrB70YNT3qZROKP606EgDelkYx1Xxi1y-IuMIintVklP2FIlFaXb8X5XEXGHh_A13u9Qt3tsyF_XJkDcosc5hTe0GcqgrwxSYTXnr6rqhPckUHMoJ-4Liralj6mZBV5U6CDw2hBWkNpOEIb5OpmVHoipXx-OPSm7ORfaRBkjZ-FP2R_ydJxxMg" alt="Keluarga Besar Wijaya berkumpul di meja makan taman" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-gutter-xl flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-lg">
+              <span class="inline-flex w-fit items-center rounded-full bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-md" data-design-text-token="label-md">
+                Memori Pilihan · Album Akhir Tahun
+              </span>
+              <h2 class="font-headline text-headline-md text-on-primary text-balance" data-design-text-token="headline-md">
+                Makan Siang Bersama di Omah Joglo Yogyakarta
+              </h2>
+              <p class="font-body text-body-md text-on-primary/90" data-design-text-token="body-md">
+                Diunggah oleh Om Budi · Cabang Yogyakarta · 28 Nov 2026
+              </p>
+            </div>
+            <a href="#memori" class="shrink-0 inline-flex items-center gap-gutter-xs rounded bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Buka Album</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Asymmetric 2-Column Bento: Ulang Tahun Terdekat & Agenda Terdekat -->
+      <section aria-label="Ulang tahun dan agenda terdekat" class="grid grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- Ulang Tahun Terdekat (5 cols) -->
+        <article class="col-span-5 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-secondary-soft text-on-secondary-soft flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">cake</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ulang Tahun Terdekat</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Desember 2026 · Seluruh Cabang</p>
+              </div>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-full bg-secondary text-on-secondary px-gutter-sm py-gutter-xs font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">4</span>
+            </span>
+          </header>
+
+          <ul class="flex flex-col divide-y divide-surface-container">
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-4I8n8LOFIK9wm7ZUqgPrrwwT1nbTSTqHLO55GVbiUYWsj3GBhsWXc2jV9buBN7MiD8TqT1fh60AyWShTvBfoBwtxCNHV5tTUSSz8BLEi0NBQ8UVebrmkat3ENd9wMXLNFeVuatks_wxrBZaFsKEmSss-g6MfaPJBf8AqdfzOEq7B7XBN9PqJhnAn8PXihE8IyS9P3RZpe4rWNjxbzC61GWE5V5t43QUxI6eGJJQIBy5zTBR7kg-2b4KkDlk" alt="Eyang Putri Hartini" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Eyang Putri Hartini</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cabang Yogyakarta · 4 Des</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center rounded-full bg-secondary-soft text-on-secondary-soft px-gutter-md py-gutter-xs font-label text-label-md shrink-0" data-design-text-token="label-md">Hari ini</span>
+            </li>
+
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCm0GwIIFYX32uFaTWxSL9RTvTqyQRPt1CWW4yJ5p02f41HLKwZZq_LD_yM4U-HhncwdkAjoOOf78jMQXQIbKJWYuTPhDbOL5d-H67N7hZ8LGXl8uNm_AoFErn428Vb6GB_VzDAEM85I1haZJD36YP8gcXXNR1_JhVVBn5dKhm8T4ayGc4QIiswTbj_SqCw8PAhTQ7WIX7Vlo1EW09yE9wwHhQsjRy4wd8ThEgd2_xmfc4knhsZbtbvQ" alt="Budi Santoso Wijaya" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Om Budi Santoso</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cabang Yogyakarta · 7 Des</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">3 hari lagi</span>
+            </li>
+
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <!-- COMPONENT: avatar-initials -->
+                <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Inisial Raka Pratama" class="w-11 h-11 rounded-full bg-primary-soft text-on-primary-soft border border-outline-variant shrink-0 flex items-center justify-center">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">RP</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Raka Pratama</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cabang Jakarta · 12 Des</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">8 hari lagi</span>
+            </li>
+
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-surface-container text-on-surface border border-outline-variant shrink-0 flex items-center justify-center">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">DS</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Tante Dewi Susanti</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cabang Surabaya · 19 Des</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">15 hari lagi</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Agenda Terdekat (7 cols) -->
+        <article class="col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded bg-primary-soft text-on-primary-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                </span>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Agenda Terdekat</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jadwal resmi keluarga agar tidak terlewat</p>
+                </div>
+              </div>
+              <a href="#agenda" class="font-label text-label-md text-primary hover:underline">
+                <span data-design-text-token="label-md">Semua Agenda</span>
+              </a>
+            </header>
+
+            <div class="grid grid-cols-1 gap-gutter-md">
+              <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-lg">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-14 h-14 rounded bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                    <span class="font-label text-label-md text-secondary uppercase" data-design-text-token="label-md">Des</span>
+                    <span class="font-title text-title-lg text-on-surface tabular-nums leading-none" data-design-text-token="title-lg">13</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Syukuran Ulang Tahun Eyang Putri ke-75</h3>
+                    <div class="flex flex-wrap items-center gap-gutter-md text-on-surface-variant font-body text-body-sm">
+                      <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                        Pendopo Omah Joglo, Yogyakarta
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+                        10.00 WIB
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-primary-soft text-on-primary-soft px-gutter-md py-gutter-xs font-label text-label-md shrink-0" data-design-text-token="label-md">Seluruh Cabang</span>
+              </div>
+
+              <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-lg">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-14 h-14 rounded bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                    <span class="font-label text-label-md text-secondary uppercase" data-design-text-token="label-md">Des</span>
+                    <span class="font-title text-title-lg text-on-surface tabular-nums leading-none" data-design-text-token="title-lg">27</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Arisan Triwulan &amp; Pemutakhiran Silsilah</h3>
+                    <div class="flex flex-wrap items-center gap-gutter-md text-on-surface-variant font-body text-body-sm">
+                      <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                        Rumah Tante Ratna, Dago Bandung
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+                        13.00 WIB
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md shrink-0" data-design-text-token="label-md">Cabang Bandung</span>
+              </div>
+
+              <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-lg">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-14 h-14 rounded bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                    <span class="font-label text-label-md text-secondary uppercase" data-design-text-token="label-md">Jan</span>
+                    <span class="font-title text-title-lg text-on-surface tabular-nums leading-none" data-design-text-token="title-lg">10</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rapat Koordinasi Reuni Akbar 2027</h3>
+                    <div class="flex flex-wrap items-center gap-gutter-md text-on-surface-variant font-body text-body-sm">
+                      <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">videocam</span>
+                        Google Meet Keluarga
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+                        19.30 WIB
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md shrink-0" data-design-text-token="label-md">Koordinator</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Memori Terbaru (Instagramable Photo Gallery Grid) -->
+      <section aria-label="Memori terbaru" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Memori Terbaru</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Galeri foto dan cerita pilihan dari album keluarga, tersimpan aman di arsip bersama.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter kategori album">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="memory-filter rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Semua Album</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="lebaran" class="memory-filter rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Lebaran 2026</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="bandung" class="memory-filter rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Cabang Bandung</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="jogja" class="memory-filter rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Cabang Yogyakarta</button>
+          </div>
+        </div>
+
+        <div id="memory-grid" class="grid grid-cols-3 gap-gutter-xl items-stretch">
+          <!-- Memory Card 1 -->
+          <article data-category="lebaran" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpKQ-NHrWmPESP0LxvWVuxhM_AJTshEIoXPn4yyQb-PjOZl2GMtnRzKHMPGBIp5nn0HMFZQkqGBv-RUnRRNrqYABdX6xZUk-fmvpm3nzui4Z4k43y0HkvbI236l-nBg_PDMzEI13gddGGmRljszZzP-btlQNSfW4-jM75_915WDgQcSq0xHdy-GlJ-rr00ZwwnUm_4yiJoOe2espBCBXIkrAuUCpdQeNa2_tx3lOVFEDm_XgGSqEVbQGjCjBO4Npyrhg" alt="Tawa hangat Eyang Putri dan cucu saat Lebaran" class="w-full h-full object-cover">
+              </div>
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-secondary-soft text-on-secondary-soft px-gutter-sm py-gutter-xs font-label text-label-md" data-design-text-token="label-md">Lebaran 2026</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">24 Nov 2026</span>
+              </header>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Tawa Hangat di Ruang Tengah</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Eyang Putri bersama cucu-cucu dari cabang Jakarta dan Bandung setelah sesi sungkeman pagi.</p>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuu2EnBOxEKoIqQfPkDIUYTyQVHXO85ytu0peDqCQi6z1MEEjFL5CYKtt7GGzZ4_b7NDtvNA8o5sxDnlkl8YYNOFTYD0V6gph9aNubc6-PosKUXuafoz_1xI8P2a4k1IcspTlVy2cMoFcXORzJ8UY2bF1Dw32lsOGUhck1EJpjtfGFvMlACk3DS1PNUoe_J5VGxRohc7k3GaKpNfdvBLD4KIotqpZKRLp2IYuzvqEcutkgPOkNpw" alt="Nadia Wijaya" class="w-7 h-7 rounded-full object-cover border border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Diunggah oleh Nadia Wijaya</span>
+            </footer>
+          </article>
+
+          <!-- Memory Card 2 -->
+          <article data-category="bandung" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5kPZa-fuGVjFedctnUBY_c513XLpxU61km8lHeXrLi5_bsegUw2j_r-Sjx9hU3GhpKI_2v3yXUnjrsZW9KlIBaQq9g6p_nk36yWDyxmJATVKG40EArwPwa3hKfsnbHLjG0YV0FxQzLjqkC62i-ucKJo3y2lQrdMiz4exTYYJe1Alj9kCxHVsXTtFiDv81cQXC-I6gw0Ymf3DUEfRcHvmmAzl11PBns9S3PJ-q1eYeIlcELlLM6jGGnk0p1wNkzA" alt="Hidangan makan malam keluarga di Bandung" class="w-full h-full object-cover">
+              </div>
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-primary-soft text-on-primary-soft px-gutter-sm py-gutter-xs font-label text-label-md" data-design-text-token="label-md">Cabang Bandung</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 Nov 2026</span>
+              </header>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Jamuan Sore di Dago Pakar</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Resep sayur lodeh dan teh hangat andalan Tante Ratna yang selalu jadi alasan pulang ke Bandung.</p>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCm0GwIIFYX32uFaTWxSL9RTvTqyQRPt1CWW4yJ5p02f41HLKwZZq_LD_yM4U-HhncwdkAjoOOf78jMQXQIbKJWYuTPhDbOL5d-H67N7hZ8LGXl8uNm_AoFErn428Vb6GB_VzDAEM85I1haZJD36YP8gcXXNR1_JhVVBn5dKhm8T4ayGc4QIiswTbj_SqCw8PAhTQ7WIX7Vlo1EW09yE9wwHhQsjRy4wd8ThEgd2_xmfc4knhsZbtbvQ" alt="Om Budi Santoso" class="w-7 h-7 rounded-full object-cover border border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Diunggah oleh Om Budi Santoso</span>
+            </footer>
+          </article>
+
+          <!-- Memory Card 3 -->
+          <article data-category="jogja" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-60 rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5P-5PE6ZkOn55vMuUQeRNp_-2eO1MkdcmjVTJlF2FyMvtFoNFDlYQhCiY7k2s2kRgKco7vU9TYaQ-IBoyGTmSquYbFSVH8UUXDqTw0PBMtFY5zExGlaAZdPUR68N_U5OtQGVcRQqi7gKUSt4vVy9467PmlqMTWgWpogsKptCx51A3uH6Q5k63SQqWhiRJ1kfDnSOrlk16DijA6S8wnGxNpoAkyuoMcFRUFBYeg1iVPVxx1QQAzauAjCaU7BPA" alt="Jalan pagi bersama sepupu di halaman Yogyakarta" class="w-full h-full object-cover">
+              </div>
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center rounded-full bg-primary-soft text-on-primary-soft px-gutter-sm py-gutter-xs font-label text-label-md" data-design-text-token="label-md">Cabang Yogyakarta</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 Nov 2026</span>
+              </header>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Pagi Teduh di Taman Joglo</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Sepupu generasi ketiga berjalan santai mengelilingi halaman belakang rumah Eyang di Sleman.</p>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-4I8n8LOFIK9wm7ZUqgPrrwwT1nbTSTqHLO55GVbiUYWsj3GBhsWXc2jV9buBN7MiD8TqT1fh60AyWShTvBfoBwtxCNHV5tTUSSz8BLEi0NBQ8UVebrmkat3ENd9wMXLNFeVuatks_wxrBZaFsKEmSss-g6MfaPJBf8AqdfzOEq7B7XBN9PqJhnAn8PXihE8IyS9P3RZpe4rWNjxbzC61GWE5V5t43QUxI6eGJJQIBy5zTBR7kg-2b4KkDlk" alt="Eyang Putri Hartini" class="w-7 h-7 rounded-full object-cover border border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Diunggah oleh Eyang Putri</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jejak Keluarga · Arsip privat khusus anggota terdaftar Keluarga Besar Wijaya</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Akses Terverifikasi Akun Google</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.memory-filter');
+      const cards = document.querySelectorAll('.memory-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            const isSelected = b === btn;
+            b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            b.className = isSelected
+              ? 'memory-filter rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change'
+              : 'memory-filter rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change';
+          });
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

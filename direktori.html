@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'direktori'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+      <h1 class="font-headline text-2xl font-bold">Direktori Anggota</h1>
+      <input id="search" type="search" placeholder="Cari nama..." class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm w-64">
+    </div>
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+      <div class="skeleton h-28 rounded-lg"></div>
+      <div class="skeleton h-28 rounded-lg"></div>
+      <div class="skeleton h-28 rounded-lg"></div>
+    </div>
+  </main>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    var ALL = [];
+    google.script.run.withSuccessHandler(function(rows){ ALL = rows; render(rows); }).withFailureHandler(showError).apiGetDirektori();
+
+    document.getElementById('search').addEventListener('input', function(e){
+      var q = e.target.value.toLowerCase();
+      render(ALL.filter(function(a){ return (a.Nama||'').toLowerCase().indexOf(q) !== -1; }));
+    });
+
+    function render(rows) {
+      var grid = document.getElementById('grid');
+      if (!rows.length) { grid.innerHTML = '<p class="text-on-surface-variant col-span-full">Tidak ada anggota ditemukan.</p>'; return; }
+      grid.innerHTML = rows.map(function(a){
+        return `<article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-bold shrink-0">${initials(a.Nama)}</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-bold text-sm truncate">${escapeHtml(a.Nama)}</span>
+            <span class="text-xs text-on-surface-variant truncate">${escapeHtml(a.Cabang||'-')} · ${escapeHtml(a.Peran||'Anggota')}</span>
+            <span class="text-xs text-on-surface-variant truncate">${escapeHtml(a.Kontak||'')}</span>
+          </div>
+          <button onclick="unduhKartu('${a.ID}')" title="Unduh Kartu Biodata" class="ml-auto shrink-0 text-primary"><span class="material-symbols-outlined">badge</span></button>
+        </article>`;
+      }).join('');
+    }
+
+    function unduhKartu(id) {
+      google.script.run.withSuccessHandler(function(url){ window.open(url, '_blank'); }).withFailureHandler(showError).apiGenerateKartuBiodata(id);
+    }
+    function initials(n){ return (n||'').split(' ').slice(0,2).map(function(w){return w[0]||'';}).join('').toUpperCase(); }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>

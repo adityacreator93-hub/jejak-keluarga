@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'admin'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-10">
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between flex-wrap gap-gutter-md">
+        <h1 class="font-headline text-2xl font-bold">Panel Admin</h1>
+        <button onclick="document.getElementById('dlg').showModal()" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-md py-gutter-sm text-sm font-bold">
+          <span class="material-symbols-outlined text-lg">person_add</span> Tambah Anggota
+        </button>
+      </div>
+      <div id="anggotaTable" class="overflow-x-auto"><div class="skeleton h-40 rounded-lg"></div></div>
+    </section>
+
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-xl font-bold">Status Migrasi Database</h2>
+      <div id="migrasi" class="text-sm text-on-surface-variant"></div>
+    </section>
+
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-xl font-bold">Riwayat Notifikasi WhatsApp (CRM)</h2>
+      <div id="notifTable" class="overflow-x-auto"><div class="skeleton h-40 rounded-lg"></div></div>
+    </section>
+  </main>
+
+  <dialog id="dlg" class="rounded-lg border border-outline-variant p-0 w-full max-w-md">
+    <form id="form" class="flex flex-col gap-gutter-md p-gutter-xl">
+      <h2 class="font-headline text-xl font-bold">Anggota Baru</h2>
+      <input name="Nama" required placeholder="Nama lengkap" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="Email" required type="email" placeholder="Email Google" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <select name="Peran" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+        <option value="Anggota">Anggota</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <input name="Cabang" placeholder="Cabang (mis. Bandung)" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="TglLahir" type="date" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="Kontak" placeholder="Nomor WA (62...)" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById('dlg').close()" class="px-gutter-md py-gutter-sm text-sm font-bold text-on-surface-variant">Batal</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm text-sm font-bold rounded bg-primary text-on-primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    function load() { google.script.run.withSuccessHandler(render).withFailureHandler(showError).apiAdminGetSemua(); }
+    load();
+
+    document.getElementById('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      var form = Object.fromEntries(new FormData(e.target).entries());
+      google.script.run.withSuccessHandler(function(){
+        document.getElementById('dlg').close(); e.target.reset(); load();
+      }).withFailureHandler(showError).apiAdminSimpanAnggota(form);
+    });
+
+    function render(d) {
+      document.getElementById('anggotaTable').innerHTML = `
+        <table class="w-full text-sm border-collapse">
+          <thead><tr class="text-left text-on-surface-variant border-b border-outline-variant">
+            <th class="py-gutter-sm pr-gutter-md">Nama</th><th class="py-gutter-sm pr-gutter-md">Email</th>
+            <th class="py-gutter-sm pr-gutter-md">Peran</th><th class="py-gutter-sm pr-gutter-md">Cabang</th>
+            <th class="py-gutter-sm pr-gutter-md">Status</th>
+          </tr></thead>
+          <tbody>${d.anggota.map(function(a){
+            return `<tr class="border-b border-surface-container"><td class="py-gutter-sm pr-gutter-md font-bold">${escapeHtml(a.Nama)}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(a.Email)}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(a.Peran)}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(a.Cabang||'-')}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(a.StatusAktif)}</td></tr>`;
+          }).join('')}</tbody>
+        </table>`;
+
+      document.getElementById('migrasi').textContent =
+        'Versi skema saat ini: ' + d.migrasi.schemaVersion + ' / terbaru tersedia: ' + d.migrasi.latestAvailable +
+        (d.migrasi.schemaVersion == d.migrasi.latestAvailable ? ' (sudah terbaru)' : ' — jalankan runMigrations_() dari editor Apps Script.');
+
+      document.getElementById('notifTable').innerHTML = d.notifikasi.length ? `
+        <table class="w-full text-sm border-collapse">
+          <thead><tr class="text-left text-on-surface-variant border-b border-outline-variant">
+            <th class="py-gutter-sm pr-gutter-md">Waktu</th><th class="py-gutter-sm pr-gutter-md">Tipe</th>
+            <th class="py-gutter-sm pr-gutter-md">Tujuan</th><th class="py-gutter-sm pr-gutter-md">Status</th>
+          </tr></thead>
+          <tbody>${d.notifikasi.map(function(n){
+            return `<tr class="border-b border-surface-container"><td class="py-gutter-sm pr-gutter-md">${new Date(n.Timestamp).toLocaleString('id-ID')}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(n.Tipe)}</td><td class="py-gutter-sm pr-gutter-md">${escapeHtml(n.Tujuan)}</td>
+              <td class="py-gutter-sm pr-gutter-md">${escapeHtml(n.Status)}</td></tr>`;
+          }).join('')}</tbody>
+        </table>` : '<p class="text-on-surface-variant">Belum ada notifikasi terkirim.</p>';
+    }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>

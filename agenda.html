@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'agenda'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-5xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+      <h1 class="font-headline text-2xl font-bold">Agenda Keluarga</h1>
+      <button onclick="document.getElementById('dlg').showModal()" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-md py-gutter-sm text-sm font-bold">
+        <span class="material-symbols-outlined text-lg">add</span> Tambah Agenda
+      </button>
+    </div>
+    <div id="list" class="flex flex-col gap-gutter-md">
+      <div class="skeleton h-16 rounded-md"></div>
+    </div>
+  </main>
+
+  <dialog id="dlg" class="rounded-lg border border-outline-variant p-0 w-full max-w-md">
+    <form id="form" class="flex flex-col gap-gutter-md p-gutter-xl">
+      <h2 class="font-headline text-xl font-bold">Agenda Baru</h2>
+      <input name="judul" required placeholder="Judul acara" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="tanggal" type="date" required class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="jam" type="time" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <input name="lokasi" placeholder="Lokasi" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <textarea name="keterangan" placeholder="Keterangan" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm"></textarea>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById('dlg').close()" class="px-gutter-md py-gutter-sm text-sm font-bold text-on-surface-variant">Batal</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm text-sm font-bold rounded bg-primary text-on-primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    function load() { google.script.run.withSuccessHandler(render).withFailureHandler(showError).apiGetAgenda(); }
+    load();
+
+    document.getElementById('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      var form = Object.fromEntries(fd.entries());
+      google.script.run.withSuccessHandler(function(){
+        document.getElementById('dlg').close(); e.target.reset(); load();
+      }).withFailureHandler(showError).apiTambahAgenda(form);
+    });
+
+    function render(rows) {
+      var list = document.getElementById('list');
+      if (!rows.length) { list.innerHTML = '<p class="text-on-surface-variant">Belum ada agenda.</p>'; return; }
+      list.innerHTML = rows.map(function(ag){
+        var tgl = new Date(ag.Tanggal);
+        return `<div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-14 h-14 rounded bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center shrink-0">
+            <span class="text-[10px] font-bold text-secondary uppercase">${tgl.toLocaleDateString('id-ID',{month:'short'})}</span>
+            <span class="text-lg font-bold leading-none">${tgl.getDate()}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="text-sm font-bold">${escapeHtml(ag.Judul)}</h3>
+            <span class="text-xs text-on-surface-variant">${escapeHtml(ag.Lokasi||'')} · ${escapeHtml(ag.Jam||'')}</span>
+            ${ag.Keterangan ? `<span class="text-xs text-on-surface-variant">${escapeHtml(ag.Keterangan)}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'primary': '#00464A', 'on-primary': '#FFFFFF',
+          'primary-container': '#1B5E63', 'on-primary-container': '#F3FEFF',
+          'primary-soft': '#AFEDF3', 'on-primary-soft': '#00363A',
+          'secondary': '#954926', 'on-secondary': '#FFFFFF',
+          'secondary-soft': '#FFEDE7', 'on-secondary-soft': '#591D00',
+          'accent': '#D47A53', 'on-accent': '#2B2B2B',
+          'error': '#BA1A1A', 'on-error': '#FFFFFF',
+          'error-container': '#FFDAD6', 'on-error-container': '#93000A',
+          'background': '#F7FAF9', 'on-background': '#181C1C',
+          'surface': '#F7FAF9',
+          'surface-container-lowest': '#FFFFFF',
+          'surface-container-low': '#F1F4F3',
+          'surface-container': '#EBEEED',
+          'surface-container-high': '#E6E9E8',
+          'on-surface': '#181C1C', 'on-surface-variant': '#3F4849',
+          'outline': '#6F7979', 'outline-variant': '#BFC8C9'
+        },
+        borderRadius: { 'sm': '4px', DEFAULT: '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', full: '9999px' },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '20px', 'gutter-xl': '24px', section: '40px', 'page-margin': '24px' },
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'serif'], headline: ['"Cormorant Garamond"', 'serif'],
+          title: ['"PT Sans"', 'sans-serif'], body: ['"PT Sans"', 'sans-serif'],
+          label: ['"PT Sans"', 'sans-serif'], mono: ['"PT Mono"', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=PT+Mono&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>
+  .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; vertical-align: middle; }
+  body { font-family: 'PT Sans', sans-serif; }
+  .skeleton { background: linear-gradient(90deg, #EBEEED 25%, #F1F4F3 50%, #EBEEED 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+</style>

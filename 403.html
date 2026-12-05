@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex items-center justify-center p-page-margin">
+  <div class="max-w-md w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+    <span class="w-14 h-14 rounded-md bg-error-container text-on-error-container flex items-center justify-center">
+      <span class="material-symbols-outlined text-3xl">lock</span>
+    </span>
+    <h1 class="font-display text-2xl font-bold">Akses Dibatasi</h1>
+    <p class="text-on-surface-variant"><?= data.pesan ?></p>
+    <a href="?page=beranda" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-lg py-gutter-sm text-sm font-bold">Kembali ke Beranda</a>
+  </div>
+</body>
+</html>

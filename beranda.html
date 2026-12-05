@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'beranda'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-10">
+    <section id="hero-section" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+      <div class="skeleton md:col-span-12 h-40 rounded-lg"></div>
+    </section>
+    <section id="bento-section" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+      <div class="skeleton md:col-span-12 h-64 rounded-lg"></div>
+    </section>
+    <section id="memori-section" class="flex flex-col gap-gutter-lg">
+      <div class="skeleton h-64 rounded-lg"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant bg-surface-container-lowest mt-10">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg text-center sm:text-left text-xs text-on-surface-variant">
+      <?= appName ?> · Arsip privat khusus anggota terdaftar
+    </div>
+  </footer>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    google.script.run.withSuccessHandler(renderBeranda).withFailureHandler(showError).apiGetBerandaData();
+
+    function renderBeranda(d) {
+      document.getElementById('hero-section').innerHTML = `
+        <div class="md:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span class="inline-flex items-center rounded-full bg-secondary-soft text-on-secondary-soft px-gutter-md py-gutter-xs text-xs font-bold">${d.totalCabang} Cabang Aktif</span>
+              <span class="font-mono text-xs text-on-surface-variant">${d.totalAnggota} Anggota</span>
+            </div>
+            <h1 class="font-display text-3xl md:text-4xl font-bold text-on-surface">Selamat datang, ${escapeHtml(d.member.nama)}.</h1>
+            <p class="text-on-surface-variant max-w-prose">Semua ulang tahun terdekat, agenda kumpul lintas cabang, dan kenangan foto terbaru tersimpan rapi di satu tempat.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-surface-container">
+            <a href="?page=silsilah" class="inline-flex items-center gap-gutter-sm rounded border border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-sm text-sm font-bold hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-lg text-primary">account_tree</span> Lihat Silsilah
+            </a>
+            <a href="?page=direktori" class="inline-flex items-center gap-gutter-xs text-sm font-bold text-primary hover:underline px-gutter-sm py-gutter-sm">
+              Buka Direktori <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-7 relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low min-h-60 flex items-end">
+          ${d.memori[0] ? `
+            <img src="https://drive.google.com/uc?id=${d.memori[0].FileId}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="relative p-gutter-xl text-white">
+              <span class="inline-flex w-fit items-center rounded-full bg-white/90 text-on-surface px-gutter-md py-gutter-xs text-xs font-bold mb-2">Memori Pilihan</span>
+              <h2 class="text-xl font-headline font-bold">${escapeHtml(d.memori[0].Judul)}</h2>
+            </div>
+          ` : `<div class="p-gutter-xl text-on-surface-variant">Belum ada memori diunggah.</div>`}
+        </div>`;
+
+      document.getElementById('bento-section').innerHTML = `
+        <article class="md:col-span-5 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-secondary-soft text-on-secondary-soft flex items-center justify-center"><span class="material-symbols-outlined text-lg">cake</span></span>
+            <h2 class="font-headline text-xl font-bold">Ulang Tahun Terdekat</h2>
+          </header>
+          <ul class="flex flex-col divide-y divide-surface-container">
+            ${d.ulangTahun.length ? d.ulangTahun.map(function(a){
+              return `<li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft border border-outline-variant flex items-center justify-center font-bold text-sm shrink-0">${initials(a.Nama)}</div>
+                  <div class="flex flex-col"><span class="text-sm font-bold">${escapeHtml(a.Nama)}</span><span class="text-xs text-on-surface-variant">${escapeHtml(a.Cabang||'')}</span></div>
+                </div>
+                <span class="text-xs font-bold ${a.sisaHari===0?'bg-secondary-soft text-on-secondary-soft rounded-full px-gutter-md py-gutter-xs':'text-on-surface-variant'}">${a.sisaHari===0?'Hari ini':a.sisaHari+' hari lagi'}</span>
+              </li>`;
+            }).join('') : `<li class="py-gutter-sm text-sm text-on-surface-variant">Tidak ada dalam 30 hari ke depan.</li>`}
+          </ul>
+        </article>
+        <article class="md:col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-primary-soft text-on-primary-soft flex items-center justify-center"><span class="material-symbols-outlined text-lg">event</span></span>
+              <h2 class="font-headline text-xl font-bold">Agenda Terdekat</h2>
+            </div>
+            <a href="?page=agenda" class="text-sm font-bold text-primary hover:underline">Semua Agenda</a>
+          </header>
+          <div class="grid grid-cols-1 gap-gutter-md">
+            ${d.agenda.length ? d.agenda.map(function(ag){
+              var tgl = new Date(ag.Tanggal);
+              return `<div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-lg flex-wrap">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center shrink-0">
+                    <span class="text-[10px] font-bold text-secondary uppercase">${tgl.toLocaleDateString('id-ID',{month:'short'})}</span>
+                    <span class="text-lg font-bold leading-none">${tgl.getDate()}</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold">${escapeHtml(ag.Judul)}</h3>
+                    <span class="text-xs text-on-surface-variant">${escapeHtml(ag.Lokasi||'')} · ${escapeHtml(ag.Jam||'')}</span>
+                  </div>
+                </div>
+              </div>`;
+            }).join('') : `<div class="text-sm text-on-surface-variant">Belum ada agenda mendatang.</div>`}
+          </div>
+        </article>`;
+
+      document.getElementById('memori-section').innerHTML = `
+        <div class="flex items-end justify-between gap-gutter-md flex-wrap">
+          <h2 class="font-headline text-2xl font-bold">Memori Terbaru</h2>
+          <a href="?page=memori" class="text-sm font-bold text-primary hover:underline">Lihat Semua</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-xl">
+          ${d.memori.length ? d.memori.map(function(m){
+            return `<article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-full h-48 rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://drive.google.com/uc?id=${m.FileId}" class="w-full h-full object-cover" onerror="this.src='';this.style.background='#EBEEED'">
+              </div>
+              <h3 class="text-base font-bold">${escapeHtml(m.Judul)}</h3>
+              <p class="text-sm text-on-surface-variant line-clamp-2">${escapeHtml(m.Cerita||'')}</p>
+            </article>`;
+          }).join('') : `<p class="text-sm text-on-surface-variant col-span-full">Belum ada memori. Jadilah yang pertama mengunggah di halaman Memori.</p>`}
+        </div>`;
+    }
+
+    function initials(n){ return (n||'').split(' ').slice(0,2).map(function(w){return w[0]||'';}).join('').toUpperCase(); }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>

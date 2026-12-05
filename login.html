@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex items-center justify-center p-page-margin">
+  <div class="max-w-md w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col items-center gap-gutter-lg text-center">
+    <span class="w-14 h-14 rounded-md bg-primary text-on-primary flex items-center justify-center">
+      <span class="material-symbols-outlined text-3xl">family_restroom</span>
+    </span>
+    <div>
+      <h1 class="font-display text-2xl font-bold">Jejak Keluarga</h1>
+      <p class="text-on-surface-variant mt-2">
+        Akun Google Anda (<?= data.email ?>) belum terdaftar sebagai anggota aktif di aplikasi ini.
+        Hubungi Admin keluarga Anda untuk didaftarkan.
+      </p>
+    </div>
+    <a href="<?= data.scriptUrl ?>" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-lg py-gutter-sm text-sm font-bold">
+      Coba Lagi
+    </a>
+  </div>
+</body>
+</html>

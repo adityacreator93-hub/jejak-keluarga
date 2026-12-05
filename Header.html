@@ -1,0 +1,47 @@
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+    <a href="?page=beranda" class="flex items-center gap-gutter-sm shrink-0">
+      <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">family_restroom</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-headline text-xl font-bold text-on-surface leading-none"><?= appName ?></span>
+        <span class="font-label text-xs text-on-surface-variant">Keluarga Besar</span>
+      </div>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xs">
+      <? var items = [
+        ['beranda','home','Beranda'], ['direktori','groups','Direktori'],
+        ['silsilah','account_tree','Silsilah'], ['agenda','calendar_month','Agenda'],
+        ['memori','photo_library','Memori']
+      ]; if (isAdmin) items.push(['admin','admin_panel_settings','Admin']); ?>
+      <? items.forEach(function(it) { ?>
+        <a href="?page=<?= it[0] ?>" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded <?= activePage === it[0] ? 'bg-primary-soft text-on-primary-soft' : 'text-on-surface-variant hover:bg-surface-container-low' ?> font-label text-sm font-bold transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true"><?= it[1] ?></span>
+          <span><?= it[2] ?></span>
+        </a>
+      <? }); ?>
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-primary-soft text-on-primary-soft flex items-center justify-center font-bold">
+        <?= (nama || '?').substring(0,1).toUpperCase() ?>
+      </div>
+      <div class="hidden sm:flex flex-col">
+        <span class="font-title text-sm font-bold text-on-surface leading-tight"><?= nama ?></span>
+        <span class="font-body text-xs text-on-surface-variant leading-tight"><?= cabang || '' ?></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav mobile bawah -->
+  <nav aria-label="Navigasi mobile" class="md:hidden flex items-center justify-around border-t border-outline-variant py-gutter-xs">
+    <? items.forEach(function(it) { ?>
+      <a href="?page=<?= it[0] ?>" class="flex flex-col items-center gap-0.5 px-gutter-sm py-gutter-xs <?= activePage === it[0] ? 'text-primary' : 'text-on-surface-variant' ?>">
+        <span class="material-symbols-outlined text-xl"><?= it[1] ?></span>
+        <span class="text-[10px] font-bold"><?= it[2] ?></span>
+      </a>
+    <? }); ?>
+  </nav>
+</header>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <? var nama = data.member.Nama, cabang = data.member.Cabang, isAdmin = data.member.isAdmin,
+       appName = 'Jejak Keluarga', activePage = 'memori'; ?>
+  <?!= include('Header'); ?>
+
+  <main class="max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+      <h1 class="font-headline text-2xl font-bold">Memori Keluarga</h1>
+      <button onclick="document.getElementById('dlg').showModal()" class="inline-flex items-center gap-gutter-sm rounded bg-primary text-on-primary px-gutter-md py-gutter-sm text-sm font-bold">
+        <span class="material-symbols-outlined text-lg">add_photo_alternate</span> Unggah Memori
+      </button>
+    </div>
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+      <div class="skeleton h-64 rounded-lg"></div>
+    </div>
+  </main>
+
+  <dialog id="dlg" class="rounded-lg border border-outline-variant p-0 w-full max-w-md">
+    <form id="form" class="flex flex-col gap-gutter-md p-gutter-xl">
+      <h2 class="font-headline text-xl font-bold">Unggah Memori</h2>
+      <input name="judul" required placeholder="Judul" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm">
+      <textarea name="cerita" placeholder="Cerita singkat" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm"></textarea>
+      <select id="albumId" name="albumId" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-sm"></select>
+      <input id="file" type="file" accept="image/*" required class="text-sm">
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById('dlg').close()" class="px-gutter-md py-gutter-sm text-sm font-bold text-on-surface-variant">Batal</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm text-sm font-bold rounded bg-primary text-on-primary">Unggah</button>
+      </div>
+    </form>
+  </dialog>
+
+  <?!= include('JavaScript'); ?>
+  <script>
+    function load() { google.script.run.withSuccessHandler(render).withFailureHandler(showError).apiGetMemori(); }
+    load();
+    google.script.run.withSuccessHandler(function(albums){
+      document.getElementById('albumId').innerHTML = albums.map(function(a){ return `<option value="${a.ID}">${a.NamaKategori}</option>`; }).join('');
+    }).apiGetAlbum();
+
+    document.getElementById('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      var file = document.getElementById('file').files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        var base64 = reader.result.split(',')[1];
+        var form = Object.fromEntries(fd.entries());
+        form.base64 = base64; form.mimeType = file.type; form.namaFile = file.name;
+        google.script.run.withSuccessHandler(function(){
+          document.getElementById('dlg').close(); e.target.reset(); load();
+        }).withFailureHandler(showError).apiUnggahMemori(form);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function render(rows) {
+      var grid = document.getElementById('grid');
+      if (!rows.length) { grid.innerHTML = '<p class="text-on-surface-variant col-span-full">Belum ada memori.</p>'; return; }
+      grid.innerHTML = rows.map(function(m){
+        return `<article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="w-full h-48 rounded-md overflow-hidden bg-surface-container-low">
+            <img src="https://drive.google.com/uc?id=${m.FileId}" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-base font-bold">${escapeHtml(m.Judul)}</h3>
+          <p class="text-sm text-on-surface-variant">${escapeHtml(m.Cerita||'')}</p>
+        </article>`;
+      }).join('');
+    }
+    function escapeHtml(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+  </script>
+</body>
+</html>
